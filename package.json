@@ -1,0 +1,28 @@
+{
+  "name": "orbita-personal-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Личный кабинет дня: профиль, привычки, календарь, персональная RSS-лента и развлечения.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "keywords": [
+    "dashboard",
+    "habits",
+    "rss",
+    "sqlite",
+    "bootstrap"
+  ],
+  "dependencies": {
+    "bootstrap": "^5.3.9",
+    "bootstrap-icons": "^1.13.2",
+    "express": "^5.3.0",
+    "fast-xml-parser": "^5.12.1"
+  }
+}

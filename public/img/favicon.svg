@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Орбита">
+  <defs>
+    <radialGradient id="bg" cx="32%" cy="22%" r="90%">
+      <stop offset="0" stop-color="#245244"/>
+      <stop offset="1" stop-color="#12332b"/>
+    </radialGradient>
+    <radialGradient id="core" cx="35%" cy="30%" r="75%">
+      <stop offset="0" stop-color="#ffe9a8"/>
+      <stop offset="1" stop-color="#f4d67c"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
+  <ellipse cx="32" cy="32" rx="23" ry="10.5" fill="none" stroke="#fffdf8" stroke-opacity=".72" stroke-width="1.6" transform="rotate(-28 32 32)"/>
+  <circle cx="32" cy="32" r="7.5" fill="url(#core)"/>
+  <circle cx="32" cy="32" r="12.5" fill="none" stroke="#f4d67c" stroke-opacity=".22" stroke-width="1"/>
+  <circle cx="50.5" cy="20.5" r="2.4" fill="#fffdf8" fill-opacity=".9"/>
+  <circle cx="14" cy="43" r="1.4" fill="#f4d67c" fill-opacity=".85"/>
+  <path d="M24 44.5c4.2 2.2 11.8 2 17-1.4" fill="none" stroke="#f4d67c" stroke-opacity=".35" stroke-width="1.2" stroke-linecap="round"/>
+</svg>

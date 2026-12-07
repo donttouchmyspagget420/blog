@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#163c32" />
+    <meta
+      name="description"
+      content="Орбита — личный кабинет с привычками, календарём, персональной лентой новостей и развлечениями на день."
+    />
+    <title>Орбита — личный кабинет</title>
+    <link rel="icon" href="/img/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/vendor/bootstrap.min.css" />
+    <link rel="stylesheet" href="/vendor/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <script src="/vendor/bootstrap.bundle.min.js" defer></script>
+    <script type="module" src="/js/app.js"></script>
+  </head>
+  <body>
+    <div class="ambient" aria-hidden="true">
+      <span class="ambient-blob ambient-blob--orange"></span>
+      <span class="ambient-blob ambient-blob--lilac"></span>
+      <span class="ambient-blob ambient-blob--green"></span>
+      <span class="ambient-grid"></span>
+    </div>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+    <header class="site-header container-xxl">
+      <a class="brand" href="/" aria-label="Орбита — на главную">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="brand-orbit"></span>
+          <span class="brand-core"></span>
+        </span>
+        <span class="brand-name">Орбита</span>
+      </a>
+      <div class="header-side">
+        <span class="header-date" id="headerDate">—</span>
+        <span class="header-status" id="headerStatus" title="Состояние ленты">
+          <span class="status-dot"></span>
+          <span class="header-status-text">Лента</span>
+        </span>
+        <button class="icon-button settings-button" id="openSettingsTop" type="button">
+          <i class="bi bi-gear" aria-hidden="true"></i>
+          <span class="d-none d-sm-inline">Настройки</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="container-xxl" id="main">
+      <section class="hero-tile" aria-labelledby="heroTitle">
+        <div class="hero-decor" aria-hidden="true">
+          <span class="hero-ring hero-ring--one"></span>
+          <span class="hero-ring hero-ring--two"></span>
+          <span class="hero-spark hero-spark--one">✦</span>
+          <span class="hero-spark hero-spark--two">✧</span>
+          <span class="hero-grid"></span>
+        </div>
+
+        <div class="hero-content">
+          <div class="hero-topline">
+            <span class="avatar" id="avatar" aria-hidden="true">О</span>
+            <span class="eyebrow eyebrow--light">
+              <span id="heroDate">—</span>
+              <span class="eyebrow-sep">·</span>
+              личный кабинет
+            </span>
+          </div>
+          <h1 class="hero-title" id="heroTitle">
+            <span id="greeting">Добрый день</span><span id="heroName"></span>
+          </h1>
+          <p class="hero-message" id="heroMessage">
+            Собираем ваш день из привычек, событий и новостей.
+          </p>
+          <div class="hero-actions">
+            <button class="button button--light" id="editProfileBtn" type="button">
+              <i class="bi bi-pencil" aria-hidden="true"></i>
+              <span>Настроить профиль</span>
+            </button>
+            <span class="hero-hint" id="profileHint"></span>
+          </div>
+          <div class="hero-interests" id="heroInterests" aria-label="Выбранные интересы"></div>
+        </div>
+
+        <div class="hero-stats" aria-label="Кратко о профиле">
+          <div class="hero-stat">
+            <span class="hero-stat-label">Возраст</span>
+            <strong class="hero-stat-value" id="statAge">—</strong>
+            <span class="hero-stat-note" id="statAgeNote">укажите дату рождения</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-label">Знак зодиака</span>
+            <strong class="hero-stat-value">
+              <span id="statZodiac">—</span>
+              <span class="zodiac-glyph" id="statZodiacSymbol"></span>
+            </strong>
+            <span class="hero-stat-note" id="statZodiacNote">для гороскопа</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-label">Привычки</span>
+            <strong class="hero-stat-value" id="statHabits">0 / 0</strong>
+            <span class="hero-stat-note" id="statHabitsNote">сегодня</span>
+          </div>
+          <button class="hero-gear" id="editProfileIcon" type="button" aria-label="Настроить профиль">
+            <i class="bi bi-sliders2" aria-hidden="true"></i>
+          </button>
+        </div>
+      </section>
+
+      <div class="row g-4 dashboard-row">
+        <div class="col-xl-8 order-1">
+          <section class="tile news-tile" aria-labelledby="newsTitle">
+            <header class="tile-head">
+              <div class="tile-title-wrap">
+                <span class="tile-icon tile-icon--coral" aria-hidden="true">
+                  <i class="bi bi-newspaper"></i>
+                </span>
+                <div>
+                  <span class="eyebrow">Повестка</span>
+                  <h2 class="tile-title" id="newsTitle">Новости для вас</h2>
+                </div>
+              </div>
+              <div class="tile-actions">
+                <span class="feed-mode" id="feedMode">—</span>
+                <button class="icon-button icon-button--quiet" id="newsLogicBtn" type="button" title="Как формируется лента">
+                  <i class="bi bi-sliders" aria-hidden="true"></i>
+                  <span class="d-none d-sm-inline">Логика</span>
+                </button>
+                <button class="icon-button icon-button--quiet" id="refreshNewsBtn" type="button" title="Обновить ленту">
+                  <i class="bi bi-arrow-clockwise" aria-hidden="true"></i>
+                  <span class="visually-hidden">Обновить ленту</span>
+                </button>
+              </div>
+            </header>
+
+            <div class="feed-context" id="feedContext">
+              <span class="feed-context-dot" aria-hidden="true"></span>
+              <span id="feedContextText">Собираем ленту…</span>
+              <button class="link-button" id="editInterestsBtn" type="button">Изменить интересы</button>
+            </div>
+
+            <div id="newsNotices" class="news-notices" aria-live="polite"></div>
+
+            <div class="news-skeleton" id="newsSkeleton" aria-hidden="true">
+              <div class="skeleton-card">
+                <span class="skeleton skeleton--meta"></span>
+                <span class="skeleton skeleton--title"></span>
+                <span class="skeleton skeleton--title skeleton--short"></span>
+                <span class="skeleton skeleton--text"></span>
+                <span class="skeleton skeleton--text skeleton--shorter"></span>
+              </div>
+              <div class="skeleton-card">
+                <span class="skeleton skeleton--meta"></span>
+                <span class="skeleton skeleton--title"></span>
+                <span class="skeleton skeleton--text"></span>
+                <span class="skeleton skeleton--text skeleton--short"></span>
+              </div>
+              <div class="skeleton-card">
+                <span class="skeleton skeleton--meta"></span>
+                <span class="skeleton skeleton--title skeleton--short"></span>
+                <span class="skeleton skeleton--text"></span>
+              </div>
+            </div>
+
+            <div class="news-list" id="newsList" aria-live="polite"></div>
+
+            <div class="empty-state empty-state--news" id="newsEmpty" hidden>
+              <span class="empty-icon" aria-hidden="true"><i class="bi bi-inbox"></i></span>
+              <h3>Лента пока пуста</h3>
+              <p>Попробуйте обновить подборку. Если источники недоступны, появится понятное сообщение.</p>
+              <button class="button button--primary" id="newsEmptyRetry" type="button">Повторить</button>
+            </div>
+
+            <footer class="news-footer">
+              <button class="button button--quiet" id="loadMoreNews" type="button" hidden>
+                Показать ещё
+              </button>
+              <span class="news-updated" id="newsUpdated"></span>
+            </footer>
+          </section>
+        </div>
+
+        <div class="col-xl-4 order-2">
+          <div class="sidebar-stack">
+            <section class="tile calendar-tile" aria-labelledby="calendarTitle">
+              <header class="tile-head">
+                <div class="tile-title-wrap">
+                  <span class="tile-icon tile-icon--green" aria-hidden="true">
+                    <i class="bi bi-calendar3"></i>
+                  </span>
+                  <div>
+                    <span class="eyebrow">Ритм</span>
+                    <h2 class="tile-title" id="calendarTitle">Календарь</h2>
+                  </div>
+                </div>
+                <div class="month-switcher">
+                  <button class="month-button" id="prevMonthBtn" type="button" aria-label="Предыдущий месяц">
+                    <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                  </button>
+                  <span class="month-label" id="monthLabel">—</span>
+                  <button class="month-button" id="nextMonthBtn" type="button" aria-label="Следующий месяц">
+                    <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </header>
+              <div class="calendar-weekdays" aria-hidden="true">
+                <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+              </div>
+              <div class="calendar-grid" id="calendarGrid" role="grid" aria-label="Календарь привычек">
+                <div class="calendar-loading" aria-label="Загрузка календаря"></div>
+              </div>
+              <div class="calendar-footer">
+                <span class="calendar-legend"><span class="legend-dot"></span> есть отметки</span>
+                <button class="button button--tiny" id="goTodayBtn" type="button">Сегодня</button>
+              </div>
+            </section>
+
+            <section class="tile habits-tile" aria-labelledby="habitsTitle">
+              <header class="tile-head">
+                <div class="tile-title-wrap">
+                  <span class="tile-icon tile-icon--blue" aria-hidden="true">
+                    <i class="bi bi-check2-circle"></i>
+                  </span>
+                  <div>
+                    <span class="eyebrow">Практика</span>
+                    <h2 class="tile-title" id="habitsTitle">Привычки</h2>
+                  </div>
+                </div>
+                <button class="round-button" id="addHabitBtn" type="button" aria-label="Добавить привычку">
+                  <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                </button>
+              </header>
+
+              <div class="habit-date-row">
+                <div>
+                  <span class="eyebrow">Отметки за</span>
+                  <strong class="habit-date" id="selectedDateLabel">—</strong>
+                </div>
+                <span class="date-badge" id="selectedDateBadge">сегодня</span>
+              </div>
+
+              <div class="habit-progress" id="habitProgress">
+                <div class="progress-copy">
+                  <strong id="habitSummary">0 из 0</strong>
+                  <span id="habitProgressNote">Пока нет привычек</span>
+                </div>
+                <div class="progress-track" role="progressbar" aria-label="Выполнение привычек" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="habitProgressTrack">
+                  <span id="habitProgressBar"></span>
+                </div>
+              </div>
+
+              <div class="habits-list" id="habitsList" aria-live="polite"></div>
+
+              <div class="empty-state empty-state--habits" id="habitsEmpty" hidden>
+                <span class="empty-icon" aria-hidden="true"><i class="bi bi-leaf"></i></span>
+                <h3>Пока ни одной привычки</h3>
+                <p>Добавьте первое небольшое действие — например, «10 минут прогулки».</p>
+                <button class="button button--primary" id="emptyAddHabitBtn" type="button">Добавить привычку</button>
+              </div>
+
+              <footer class="habits-footer">
+                <button class="link-button" id="openHistoryBtn" type="button">
+                  <i class="bi bi-clock-history" aria-hidden="true"></i>
+                  История · 30 дней
+                </button>
+                <button class="link-button" id="addHabitLink" type="button">
+                  <i class="bi bi-plus" aria-hidden="true"></i>
+                  Привычка
+                </button>
+              </footer>
+            </section>
+
+            <section class="tile fun-tile" aria-labelledby="funTitle">
+              <header class="tile-head">
+                <div class="tile-title-wrap">
+                  <span class="tile-icon tile-icon--lilac" aria-hidden="true">
+                    <i class="bi bi-stars"></i>
+                  </span>
+                  <div>
+                    <span class="eyebrow">Развлечения · не прогноз</span>
+                    <h2 class="tile-title" id="funTitle">Настроение дня</h2>
+                  </div>
+                </div>
+                <span class="fun-date" id="funDateLabel">—</span>
+              </header>
+
+              <div class="fun-loading" id="funLoading" aria-label="Загрузка развлечений">
+                <span class="skeleton skeleton--text"></span>
+                <span class="skeleton skeleton--text skeleton--short"></span>
+                <span class="skeleton skeleton--block"></span>
+              </div>
+
+              <div class="fun-body" id="funBody" hidden>
+                <div class="horoscope-block" id="horoscopeBlock">
+                  <div class="zodiac-badge" id="zodiacBadge" aria-hidden="true">✧</div>
+                  <div class="horoscope-copy">
+                    <span class="eyebrow" id="horoscopeDate">—</span>
+                    <h3 class="horoscope-title">
+                      <span id="zodiacName">Гороскоп</span>
+                      <span class="horoscope-element" id="horoscopeElement"></span>
+                    </h3>
+                    <p class="horoscope-text" id="horoscopeText">—</p>
+                    <div class="horoscope-meta" id="horoscopeMeta"></div>
+                  </div>
+                </div>
+
+                <div class="horoscope-empty" id="horoscopeEmpty" hidden>
+                  <span class="empty-icon empty-icon--small" aria-hidden="true"><i class="bi bi-moon-stars"></i></span>
+                  <div>
+                    <strong>Добавьте дату рождения</strong>
+                    <p>Тогда здесь появятся знак зодиака и шуточный гороскоп на выбранный день.</p>
+                  </div>
+                  <button class="button button--tiny" id="horoscopeSetupBtn" type="button">Заполнить</button>
+                </div>
+
+                <blockquote class="setup-quote">
+                  <span class="setup-tag" id="setupTag">фокус дня</span>
+                  <p id="setupText">—</p>
+                  <span class="setup-label">Установка дня · развлечение</span>
+                </blockquote>
+
+                <div class="fun-divider" aria-hidden="true"><span></span><i class="bi bi-stars"></i><span></span></div>
+
+                <div class="fun-practices">
+                  <div class="practice-card tarot-practice">
+                    <div class="practice-head">
+                      <span><i class="bi bi-magic" aria-hidden="true"></i> Карта дня</span>
+                      <span class="practice-status" id="tarotStatus"></span>
+                    </div>
+                    <div class="tarot-stage">
+                      <div class="tarot-card" id="tarotCard" aria-live="polite">
+                        <div class="tarot-card-inner">
+                          <div class="tarot-face tarot-back" aria-hidden="true">
+                            <span class="tarot-back-orbit"></span>
+                            <span class="tarot-back-mark">О</span>
+                            <span class="tarot-back-stars">✦ · ✧ · ✦</span>
+                          </div>
+                          <div class="tarot-face tarot-front" id="tarotFront">
+                            <span class="tarot-front-numeral" id="tarotNumeral"></span>
+                            <span class="tarot-front-symbol" id="tarotSymbol">✦</span>
+                            <span class="tarot-front-name" id="tarotName">Карта</span>
+                            <span class="tarot-front-orientation" id="tarotOrientation"></span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="tarot-copy">
+                        <p class="tarot-meaning" id="tarotMeaning">
+                          Нажмите на кнопку — и карта появится только после вашего действия.
+                        </p>
+                        <div class="tag-row" id="tarotKeywords"></div>
+                      </div>
+                    </div>
+                    <button class="button button--soft button--full" id="drawTarotBtn" type="button">
+                      <i class="bi bi-magic" aria-hidden="true"></i>
+                      Открыть карту дня
+                    </button>
+                    <p class="practice-rule" id="tarotRule">
+                      Одна карта на календарный день. Повторное открытие показывает ту же карту.
+                    </p>
+                  </div>
+
+                  <div class="practice-card dice-practice">
+                    <div class="practice-head">
+                      <span><i class="bi bi-dice-5" aria-hidden="true"></i> Кубик</span>
+                      <span class="practice-status" id="diceCounter">3 броска</span>
+                    </div>
+                    <div class="dice-stage">
+                      <div class="die" id="diceDie" data-value="0" role="img" aria-label="Кубик ещё не брошен">
+                        <span></span><span></span><span></span>
+                        <span></span><span></span><span></span>
+                        <span></span><span></span><span></span>
+                      </div>
+                      <div class="dice-copy">
+                        <strong class="dice-result" id="diceResult">—</strong>
+                        <span class="dice-hint" id="diceHint">Результат появится после броска</span>
+                        <div class="dice-history" id="diceHistory"></div>
+                      </div>
+                    </div>
+                    <button class="button button--soft button--full" id="rollDiceBtn" type="button">
+                      <i class="bi bi-dice-5" aria-hidden="true"></i>
+                      Бросить кубик
+                    </button>
+                    <p class="practice-rule" id="diceRule">
+                      До трёх бросков в календарный день. Счётчик обнулится завтра.
+                    </p>
+                  </div>
+                </div>
+
+                <p class="fun-disclaimer" id="funDisclaimer">
+                  Гороскоп, установка дня, Таро и кубик — развлекательный контент. Это не прогноз и не рекомендация.
+                </p>
+              </div>
+
+              <div class="fun-error" id="funError" hidden>
+                <p>Не удалось загрузить развлечения.</p>
+                <button class="button button--tiny" id="funRetryBtn" type="button">Повторить</button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span class="brand brand--footer">
+          <span class="brand-mark brand-mark--small" aria-hidden="true">
+            <span class="brand-orbit"></span>
+            <span class="brand-core"></span>
+          </span>
+          <span class="brand-name">Орбита</span>
+        </span>
+        <p>
+          Личный кабинет. Новости приходят из открытых RSS-источников; гороскоп, установка, Таро и кубик — развлечение.
+        </p>
+        <span class="footer-date" id="footerDate"></span>
+      </footer>
+    </main>
+
+    <aside class="offcanvas offcanvas-end settings-canvas" tabindex="-1" id="settingsCanvas" aria-labelledby="settingsTitle">
+      <div class="offcanvas-header settings-header">
+        <div>
+          <span class="eyebrow">Настройки</span>
+          <h2 class="offcanvas-title" id="settingsTitle">Сделать страницу своей</h2>
+        </div>
+        <button class="icon-button icon-button--quiet" type="button" data-bs-dismiss="offcanvas" aria-label="Закрыть настройки">
+          <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="offcanvas-body settings-body">
+        <form id="profileForm" novalidate>
+          <section class="form-section">
+            <div class="section-marker">01</div>
+            <div class="form-section-content">
+              <h3>Кто вы</h3>
+              <p>Дата рождения нужна для возраста и знака зодиака. Это развлекательная часть, а не проверка личности.</p>
+              <div class="field">
+                <label for="profileName">Как к вам обращаться</label>
+                <input class="form-control" id="profileName" name="displayName" maxlength="60" autocomplete="given-name" placeholder="Имя или ник" />
+              </div>
+              <div class="field">
+                <label for="profileBirthDate">Дата рождения <span class="required">*</span></label>
+                <input class="form-control" id="profileBirthDate" name="birthDate" type="date" min="1900-01-01" required />
+                <div class="date-preview" id="profilePreview">Укажите дату — покажем возраст и знак.</div>
+                <div class="field-error" id="profileBirthError" role="alert"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <div class="section-marker">02</div>
+            <div class="form-section-content">
+              <h3>Интересы</h3>
+              <p>Выберите темы, которые должны подниматься в ленте. Изменение сразу пересчитывает подборку.</p>
+              <div class="interest-grid" id="interestOptions"></div>
+              <div class="field-error" id="profileInterestsError" role="alert"></div>
+            </div>
+          </section>
+
+          <section class="form-section" id="adaptationSection">
+            <div class="section-marker">03</div>
+            <div class="form-section-content">
+              <div class="section-head-row">
+                <div>
+                  <h3>Адаптация ленты</h3>
+                  <p>Что система запомнила из ваших отметок «интересно» и «не интересно».</p>
+                </div>
+                <button class="button button--tiny button--danger-quiet" id="resetAdaptationBtn" type="button">
+                  Сбросить
+                </button>
+              </div>
+              <div class="adaptation-panel" id="adaptationPanel">
+                <div class="mini-loader" aria-label="Загрузка адаптации"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="form-section form-section--danger">
+            <div class="section-marker">04</div>
+            <div class="form-section-content">
+              <h3>Данные</h3>
+              <p>
+                Профиль, привычки, отметки и история хранятся в SQLite на сервере. Сброс удалит их без возможности восстановления.
+              </p>
+              <button class="button button--danger-quiet" id="resetAllBtn" type="button">
+                <i class="bi bi-trash3" aria-hidden="true"></i>
+                Сбросить все данные
+              </button>
+            </div>
+          </section>
+
+          <div class="settings-footer">
+            <span class="settings-save-status" id="profileSaveStatus" role="status"></span>
+            <button class="button button--primary" id="saveProfileBtn" type="submit">
+              <span class="button-label">Сохранить профиль</span>
+              <span class="spinner-border spinner-border-sm button-spinner" aria-hidden="true"></span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </aside>
+
+    <div class="modal fade" id="habitModal" tabindex="-1" aria-labelledby="habitModalTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content app-modal">
+          <form id="habitForm" novalidate>
+            <div class="modal-header">
+              <div>
+                <span class="eyebrow">Новая практика</span>
+                <h2 class="modal-title" id="habitModalTitle">Добавить привычку</h2>
+              </div>
+              <button type="button" class="icon-button icon-button--quiet" data-bs-dismiss="modal" aria-label="Закрыть">
+                <i class="bi bi-x-lg" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div class="modal-body">
+              <div class="field">
+                <label for="habitName">Название</label>
+                <input class="form-control" id="habitName" name="name" maxlength="60" placeholder="Например, 10 минут прогулки" required />
+                <div class="field-error" id="habitNameError" role="alert"></div>
+              </div>
+              <div class="field">
+                <span class="field-label">Цвет</span>
+                <div class="color-options" id="colorOptions"></div>
+              </div>
+              <p class="modal-hint">
+                Отметки сохраняются для выбранного дня. Будущие дни отметить нельзя.
+              </p>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="button button--quiet" data-bs-dismiss="modal">Отмена</button>
+              <button type="submit" class="button button--primary" id="saveHabitBtn">
+                <span class="button-label">Добавить</span>
+                <span class="spinner-border spinner-border-sm button-spinner" aria-hidden="true"></span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="historyModal" tabindex="-1" aria-labelledby="historyModalTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content app-modal">
+          <div class="modal-header">
+            <div>
+              <span class="eyebrow">История</span>
+              <h2 class="modal-title" id="historyModalTitle">30 дней привычек</h2>
+              <p class="modal-subtitle" id="historySubtitle">—</p>
+            </div>
+            <button type="button" class="icon-button icon-button--quiet" data-bs-dismiss="modal" aria-label="Закрыть">
+              <i class="bi bi-x-lg" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div class="modal-body">
+            <div class="history-body" id="historyBody"></div>
+            <div class="history-legend">
+              <span><span class="legend-cell legend-cell--done"></span> выполнено</span>
+              <span><span class="legend-cell"></span> нет отметки</span>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="button button--primary" data-bs-dismiss="modal">Понятно</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content app-modal app-modal--confirm">
+          <div class="modal-header">
+            <h2 class="modal-title" id="confirmTitle">Подтвердите действие</h2>
+            <button type="button" class="icon-button icon-button--quiet" data-bs-dismiss="modal" aria-label="Закрыть">
+              <i class="bi bi-x-lg" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div class="modal-body">
+            <p id="confirmText">—</p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="button button--quiet" data-bs-dismiss="modal">Отмена</button>
+            <button type="button" class="button button--danger" id="confirmActionBtn">Подтвердить</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast-container position-fixed top-0 end-0 p-3" id="toastContainer" aria-live="polite" aria-atomic="false"></div>
+    <div class="visually-hidden" id="liveRegion" aria-live="polite" aria-atomic="true"></div>
+
+    <noscript>
+      <div class="noscript-banner">Для работы кабинета нужен JavaScript — он включён в браузере по умолчанию.</div>
+    </noscript>
+  </body>
+</html>
